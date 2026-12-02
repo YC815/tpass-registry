@@ -150,6 +150,22 @@
       }
     },
     {
+      "id": "ledger",
+      "name": "T-Ledger 帳務",
+      "dir": "tpass-ledger",
+      "subdomain": "ledger",
+      "port": 3011,
+      "db": { "name": "t_ledger", "user": "t_ledger", "strategy": "migrate" },
+      "enabled": true,
+      "deployed": false,
+      "portal": {
+        "label": "帳務",
+        "icon": "FileText",
+        "tone": "green",
+        "category": "governance"
+      }
+    },
+    {
       "id": "schedule",
       "name": "課表拉取工具",
       "dir": "home",
