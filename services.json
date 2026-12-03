@@ -115,6 +115,24 @@
       }
     },
     {
+      "id": "url",
+      "name": "T-URL 短網址",
+      "dir": "tpass-url",
+      "subdomain": "url",
+      "port": 3007,
+      "db": { "name": "t_url", "user": "t_url", "strategy": "migrate" },
+      "enabled": true,
+      "deployed": true,
+      "note": "縮網址 + 點擊統計。後台只有在 url 有 moderator/admin 的人能用（auth /admin 給 role）；短網址本身的跳轉對所有人公開。大廳卡片 audience:staff，只有這些人看得到。地理欄位需 Cloudflare Managed Transforms「Add visitor location headers」。",
+      "portal": {
+        "label": "短網址",
+        "icon": "Link2",
+        "tone": "violet",
+        "category": "service",
+        "audience": "staff"
+      }
+    },
+    {
       "id": "buddy",
       "name": "直屬配對（T-Buddy）",
       "dir": "tpass-buddy",

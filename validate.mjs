@@ -5,6 +5,8 @@ import { readFileSync } from "node:fs";
 
 const TONES = ["green", "blue", "orange", "violet", "rose"];
 const CATEGORIES = ["governance", "service", "event"];
+// all（預設）= 登入就看得到；staff = 只給在該服務有 moderator/admin 的人（學生會內部工具）。
+const AUDIENCES = ["all", "staff"];
 const STRATEGIES = ["push", "migrate", "none"];
 const UNIQUE_KEYS = ["id", "dir", "subdomain", "port"];
 // host：主機 pm2 跑它，走 deploy.sh（預設值，缺 hosting 欄位視同這個）。
@@ -80,6 +82,7 @@ for (const s of data.services.filter((x) => x.portal)) {
   else if (!/^[A-Z][A-Za-z0-9]*$/.test(p.icon)) bad(`${where}.icon 必須是 PascalCase，收到「${p.icon}」`);
   if (!TONES.includes(p.tone)) bad(`${where}.tone 必須是 ${TONES.join(" | ")}，收到「${p.tone}」`);
   if (!CATEGORIES.includes(p.category)) bad(`${where}.category 必須是 ${CATEGORIES.join(" | ")}，收到「${p.category}」`);
+  if (p.audience !== undefined && !AUDIENCES.includes(p.audience)) bad(`${where}.audience 必須是 ${AUDIENCES.join(" | ")}，收到「${p.audience}」`);
 }
 
 if (errors.length > 0) {

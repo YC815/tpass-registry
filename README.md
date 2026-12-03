@@ -71,7 +71,9 @@ gh pr create --fill
     "label": "遺失物",        // 卡片顯示名（可以跟 name 不同，通常更短）
     "icon": "Search",        // lucide-react 圖示的 PascalCase 名，見下
     "tone": "orange",        // green | blue | orange | violet | rose
-    "category": "service"    // governance | service | event，大廳分區用（見下）
+    "category": "service",   // governance | service | event，大廳分區用（見下）
+    "audience": "all"        // 選填，預設 all。staff = 只有在這個服務有 moderator/admin 的人看得到卡片
+                             // （學生會內部工具用）。只是藏卡片，不是門禁：服務自己的 guard 仍要擋
   }
 }
 ```
